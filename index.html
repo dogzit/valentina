@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="mn">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Миний Valentine болох уу? 💕</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: "Nunito", sans-serif;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-25px);
+        }
+      }
+      @keyframes heartbeat {
+        0%,
+        100% {
+          transform: scale(1);
+        }
+        10%,
+        30% {
+          transform: scale(1.15);
+        }
+        20%,
+        40% {
+          transform: scale(1);
+        }
+      }
+      @keyframes wiggle {
+        0%,
+        100% {
+          transform: rotate(0);
+        }
+        25% {
+          transform: rotate(-5deg);
+        }
+        75% {
+          transform: rotate(5deg);
+        }
+      }
+      @keyframes spin-slow {
+        from {
+          transform: rotate(0);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes bounce-in {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          transform: scale(1.1);
+        }
+        100% {
+          transform: scale(1);
+          opacity: 1;
+        }
+      }
+      @keyframes confetti-fall {
+        0% {
+          transform: translateY(-100vh) rotate(0);
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(100vh) rotate(720deg);
+          opacity: 0;
+        }
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: scale(0.8);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes gradient-shift {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+      @keyframes pop {
+        0% {
+          transform: scale(0.95);
+        }
+        50% {
+          transform: scale(1.05);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      .float-animation {
+        animation: float 3s ease-in-out infinite;
+      }
+      .heartbeat {
+        animation: heartbeat 1.5s ease-in-out infinite;
+      }
+      .wiggle {
+        animation: wiggle 0.5s ease-in-out;
+      }
+      .spin-slow {
+        animation: spin-slow 20s linear infinite;
+      }
+      .bounce-in {
+        animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+      .confetti {
+        position: fixed;
+        width: 12px;
+        height: 12px;
+        animation: confetti-fall 3s linear forwards;
+        pointer-events: none;
+      }
+      .fade-in {
+        animation: fadeIn 0.8s ease-out;
+      }
+      .tap-pop {
+        animation: pop 160ms ease-out;
+      }
+
+      .gradient-bg {
+        background: linear-gradient(
+          135deg,
+          #fce7f3 0%,
+          #fbcfe8 25%,
+          #f9a8d4 50%,
+          #f472b6 75%,
+          #ec4899 100%
+        );
+        background-size: 400% 400%;
+        animation: gradient-shift 15s ease infinite;
+      }
+      .no-button {
+        transition: all 0.25s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        position: relative; /* ✅ эхэндээ container дотороо харагдана */
+        left: 0;
+        top: 0;
+        touch-action: none;
+      }
+
+      .yes-button {
+        transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      }
+
+      .celebration-heart {
+        position: fixed;
+        font-size: 40px;
+        pointer-events: none;
+        animation: celebration-float 2s ease-out forwards;
+      }
+
+      @keyframes celebration-float {
+        0% {
+          transform: translateY(0) scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-300px) scale(1);
+          opacity: 0;
+        }
+      }
+
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgba(255, 255, 255, 0.7);
+      }
+
+      /* Mobile дээр "hover" байхгүй тул: active үед гоё дарж байгаа мэдрэмж */
+      .pressable:active {
+        transform: scale(0.96);
+      }
+    </style>
+  </head>
+
+  <body
+    class="gradient-bg min-h-screen flex items-center justify-center overflow-hidden"
+  >
+    <!-- Floating hearts -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+      <div
+        class="absolute top-10 left-10 text-7xl opacity-20 float-animation"
+        style="animation-delay: 0s"
+      >
+        💕
+      </div>
+      <div
+        class="absolute top-20 right-20 text-6xl opacity-20 float-animation"
+        style="animation-delay: 1s"
+      >
+        💖
+      </div>
+      <div
+        class="absolute bottom-32 left-32 text-8xl opacity-20 float-animation"
+        style="animation-delay: 2s"
+      >
+        💗
+      </div>
+      <div
+        class="absolute bottom-20 right-32 text-7xl opacity-20 float-animation"
+        style="animation-delay: 1.5s"
+      >
+        💝
+      </div>
+      <div
+        class="absolute top-1/2 left-1/4 text-6xl opacity-20 float-animation"
+        style="animation-delay: 0.5s"
+      >
+        💓
+      </div>
+      <div
+        class="absolute top-1/3 right-1/4 text-6xl opacity-20 float-animation"
+        style="animation-delay: 2.5s"
+      >
+        💞
+      </div>
+    </div>
+
+    <!-- Glow blobs -->
+    <div
+      class="fixed top-0 left-0 w-96 h-96 bg-gradient-to-br from-pink-300 to-purple-300 rounded-full blur-3xl opacity-30 spin-slow"
+    ></div>
+    <div
+      class="fixed bottom-0 right-0 w-96 h-96 bg-gradient-to-br from-rose-300 to-pink-400 rounded-full blur-3xl opacity-30 spin-slow"
+      style="animation-direction: reverse"
+    ></div>
+
+    <!-- Main -->
+    <div id="mainContent" class="relative z-10 text-center bounce-in">
+      <div class="glass-effect rounded-3xl shadow-2xl p-12 max-w-2xl mx-4">
+        <div class="text-9xl mb-6 heartbeat inline-block">
+          <span id="mainHeart">❤️</span>
+        </div>
+
+        <h1
+          class="text-6xl md:text-7xl font-black mb-4 bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 bg-clip-text text-transparent"
+        >
+          Миний Valentine<br />болох уу?
+        </h1>
+
+        <p
+          id="subtitle"
+          class="text-2xl md:text-3xl text-gray-700 mb-12 font-semibold"
+        >
+          Чи миний амьдралыг гэрэлтүүлдэг 💫
+        </p>
+
+        <div
+          id="buttonContainer"
+          class="relative h-32 flex items-center justify-center gap-8"
+        >
+          <button
+            id="yesButton"
+            class="yes-button pressable bg-gradient-to-r from-pink-500 via-rose-500 to-red-500 text-white font-bold rounded-full shadow-2xl hover:shadow-pink-500/50 hover:scale-110 z-10"
+            style="padding: 1.5rem 3rem; font-size: 1.5rem"
+            type="button"
+          >
+            <span class="flex items-center gap-3">
+              <span>💕</span>
+              <span>Тийм!</span>
+              <span>💕</span>
+            </span>
+          </button>
+
+          <button
+            id="noButton"
+            class="no-button pressable bg-white text-gray-700 font-bold py-6 px-12 rounded-full shadow-lg hover:shadow-xl border-4 border-gray-300 select-none"
+            style="font-size: 1.5rem"
+            type="button"
+          >
+            <span class="flex items-center gap-2">
+              <span>😢</span>
+              <span id="noText">Үгүй</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="mt-8">
+          <p
+            id="attemptText"
+            class="text-lg text-gray-600 font-semibold opacity-0 transition-opacity duration-500"
+          ></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div
+      id="successMessage"
+      class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/30 backdrop-blur-sm"
+    >
+      <div
+        class="glass-effect rounded-3xl shadow-2xl p-16 max-w-2xl mx-4 text-center fade-in"
+      >
+        <div class="text-9xl mb-8 heartbeat">🎉</div>
+        <h2
+          class="text-6xl font-black mb-6 bg-gradient-to-r from-pink-600 via-rose-600 to-red-600 bg-clip-text text-transparent"
+        >
+          Баяртай!!!
+        </h2>
+        <p class="text-3xl text-gray-700 font-bold mb-4">
+          Чи миний зүрхийг баярлуулж байна! 💕
+        </p>
+        <p class="text-2xl text-gray-600 mb-8">
+          Хамтдаа онцгой Valentine өнгөрүүлцгээе! 🌹✨
+        </p>
+        <div class="text-7xl">💖💕💗💝💓💞💘</div>
+      </div>
+    </div>
+
+    <div id="confettiContainer"></div>
+
+    <script>
+      let noClickCount = 0;
+      let yesFontSize = 1.5;
+      let yesPadding = 1.5;
+
+      const funnyMessages = [
+        "Дахиад оролдоод үз! 😄",
+        "Та би даах уу? 😏",
+        "Үгүй гэдэг сонголт байхгүй шүү! 😉",
+        "Ингээд явчхаад л болохгүй дээ! 🏃‍♂️",
+        "Миний хайр илүү хүчтэй байна! 💪",
+        "Та яагаад үгүй гэж байгаа юм бэ? 🤔",
+        "Магадгүй тийм гэж хэлбэл? 😊",
+        "Би чамайг хүлээж байна! ⏰",
+        "Энэ товчийг дарж чадахгүй шүү! 😝",
+        "Ороолдож байгаарай! 🎯",
+        "Яагаад ийм хатуу ханддаг юм бэ? 😢",
+        "Тийм гэж хэл дээ! 💕",
+      ];
+
+      const noButtonTexts = [
+        "Үгүй",
+        "Үгүй ээ",
+        "Үү-үй!",
+        "Огт үгүй!",
+        "Яахав...",
+        "Магадгүй?",
+        "Бодож үзье...",
+        "Ээ...",
+        "Хм...",
+        "Эргэлзэж байна",
+        "Тийм биш үү? 🤔",
+      ];
+
+      function vib(ms = 20) {
+        try {
+          if (navigator.vibrate) navigator.vibrate(ms);
+        } catch (_) {}
+      }
+
+      function clamp(v, min, max) {
+        return Math.max(min, Math.min(max, v));
+      }
+
+      function pop(el) {
+        el.classList.remove("tap-pop");
+        // reflow
+        void el.offsetWidth;
+        el.classList.add("tap-pop");
+        setTimeout(() => el.classList.remove("tap-pop"), 200);
+      }
+
+      function runAway() {
+        const noButton = document.getElementById("noButton");
+        const yesButton = document.getElementById("yesButton");
+
+        noClickCount++;
+        vib(15);
+
+        // message
+        const attemptText = document.getElementById("attemptText");
+        attemptText.textContent =
+          funnyMessages[Math.min(noClickCount - 1, funnyMessages.length - 1)];
+        attemptText.style.opacity = "1";
+        setTimeout(() => {
+          attemptText.style.opacity = "0";
+        }, 2000);
+
+        // change "no" text
+        const noText = document.getElementById("noText");
+        noText.textContent =
+          noButtonTexts[Math.min(noClickCount, noButtonTexts.length - 1)];
+
+        // wiggle
+        noButton.classList.add("wiggle");
+        setTimeout(() => noButton.classList.remove("wiggle"), 500);
+
+        // grow yes
+        yesFontSize += 0.28;
+        yesPadding += 0.18;
+        yesButton.style.fontSize = yesFontSize + "rem";
+        yesButton.style.padding = yesPadding + "rem " + yesPadding * 2 + "rem";
+        pop(yesButton);
+
+        // move noButton (fixed) within screen and away from yesButton
+        const buttonRect = noButton.getBoundingClientRect();
+        const yesRect = yesButton.getBoundingClientRect();
+
+        const pad = 16;
+        const maxX = window.innerWidth - buttonRect.width - pad;
+        const maxY = window.innerHeight - buttonRect.height - pad;
+
+        const distance = 190;
+
+        let newX = Math.random() * maxX;
+        let newY = Math.random() * maxY;
+
+        // keep away from yes button
+        let tries = 0;
+        while (
+          tries < 30 &&
+          newX > yesRect.left - distance &&
+          newX < yesRect.right + distance &&
+          newY > yesRect.top - distance &&
+          newY < yesRect.bottom + distance
+        ) {
+          newX = Math.random() * maxX;
+          newY = Math.random() * maxY;
+          tries++;
+        }
+
+        newX = clamp(newX, pad, maxX);
+        newY = clamp(newY, pad, maxY);
+
+        noButton.style.position = "fixed";
+        noButton.style.left = newX + "px";
+        noButton.style.top = newY + "px";
+      }
+
+      function createConfetti() {
+        const colors = [
+          "#ec4899",
+          "#f472b6",
+          "#fb7185",
+          "#fda4af",
+          "#fecdd3",
+          "#ffe4e6",
+        ];
+        const shapes = [
+          "💕",
+          "💖",
+          "💗",
+          "💝",
+          "💓",
+          "💞",
+          "🌹",
+          "✨",
+          "⭐",
+          "💫",
+        ];
+
+        for (let i = 0; i < 110; i++) {
+          setTimeout(() => {
+            const confetti = document.createElement("div");
+
+            if (Math.random() > 0.52) {
+              confetti.className = "confetti";
+              confetti.style.backgroundColor =
+                colors[Math.floor(Math.random() * colors.length)];
+              confetti.style.borderRadius = Math.random() > 0.5 ? "50%" : "0";
+            } else {
+              confetti.textContent =
+                shapes[Math.floor(Math.random() * shapes.length)];
+              confetti.className = "confetti";
+              confetti.style.fontSize = Math.random() * 26 + 18 + "px";
+            }
+
+            confetti.style.left = Math.random() * 100 + "%";
+            confetti.style.animationDuration = Math.random() * 2 + 2 + "s";
+            confetti.style.animationDelay = Math.random() * 0.4 + "s";
+
+            document.getElementById("confettiContainer").appendChild(confetti);
+            setTimeout(() => confetti.remove(), 5200);
+          }, i * 22);
+        }
+      }
+
+      function createCelebrationHearts() {
+        for (let i = 0; i < 20; i++) {
+          setTimeout(() => {
+            const heart = document.createElement("div");
+            heart.className = "celebration-heart";
+            heart.textContent = ["💕", "💖", "💗", "💝", "💓", "💞"][
+              Math.floor(Math.random() * 6)
+            ];
+            heart.style.left = Math.random() * 100 + "%";
+            heart.style.top = "55%";
+            heart.style.fontSize = Math.random() * 36 + 28 + "px";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2000);
+          }, i * 90);
+        }
+      }
+
+      function handleYes() {
+        document.getElementById("mainContent").style.display = "none";
+        document.getElementById("successMessage").classList.remove("hidden");
+        vib(40);
+        createConfetti();
+        createCelebrationHearts();
+        setTimeout(() => createConfetti(), 1600);
+      }
+
+      // ======= Mobile-friendly bindings (no hover needed) =======
+      const yesButton = document.getElementById("yesButton");
+      const noButton = document.getElementById("noButton");
+
+      // Yes: click + touch
+      yesButton.addEventListener("click", handleYes);
+      yesButton.addEventListener(
+        "touchstart",
+        (e) => {
+          // prevent 300ms delay / ghost click on some browsers
+          e.preventDefault();
+          handleYes();
+        },
+        { passive: false },
+      );
+
+      // No: run away on hover (desktop), click (desktop), touchstart (mobile), pointerdown (unified)
+      noButton.addEventListener("mouseover", runAway);
+
+      // click as fallback
+      noButton.addEventListener("click", (e) => {
+        e.preventDefault();
+        runAway();
+      });
+
+      // tap: immediate
+      noButton.addEventListener(
+        "touchstart",
+        (e) => {
+          e.preventDefault();
+          runAway();
+        },
+        { passive: false },
+      );
+
+      // drag attempt: if they try to drag it, it escapes
+      noButton.addEventListener("pointerdown", (e) => {
+        // If user touches/presses on it, escape instantly
+        // (this makes it feel "alive" on mobile too)
+        e.preventDefault();
+        runAway();
+      });
+
+      // Keep it inside screen if resized/orientation changes
+      window.addEventListener("resize", () => {
+        const rect = noButton.getBoundingClientRect();
+        const pad = 16;
+        const maxX = window.innerWidth - rect.width - pad;
+        const maxY = window.innerHeight - rect.height - pad;
+
+        if (noButton.style.position === "fixed") {
+          const left = parseFloat(noButton.style.left || "0");
+          const top = parseFloat(noButton.style.top || "0");
+          noButton.style.left = clamp(left, pad, maxX) + "px";
+          noButton.style.top = clamp(top, pad, maxY) + "px";
+        }
+      });
+
+      // background floating hearts
+      setInterval(() => {
+        if (Math.random() > 0.85) {
+          const heart = document.createElement("div");
+          heart.textContent = ["💕", "💖", "💗", "💝"][
+            Math.floor(Math.random() * 4)
+          ];
+          heart.style.position = "fixed";
+          heart.style.left = Math.random() * 100 + "%";
+          heart.style.top = "100%";
+          heart.style.fontSize = Math.random() * 26 + 18 + "px";
+          heart.style.opacity = "0.3";
+          heart.style.pointerEvents = "none";
+          heart.style.zIndex = "1";
+
+          const animation = heart.animate(
+            [
+              { transform: "translateY(0px)", opacity: 0.3 },
+              { transform: "translateY(-100vh)", opacity: 0 },
+            ],
+            { duration: 8000, easing: "ease-out" },
+          );
+
+          document.body.appendChild(heart);
+          animation.onfinish = () => heart.remove();
+        }
+      }, 2000);
+    </script>
+  </body>
+</html>
